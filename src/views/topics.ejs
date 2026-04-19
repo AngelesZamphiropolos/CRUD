@@ -1,0 +1,166 @@
+<!--------- PAGINA WEB --------->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Topics</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fuentes: serif elegante para títulos + sans limpia para texto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Quicksand:wght@400;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cormorant Garamond', 'serif'],
+            sans: ['Quicksand', 'ui-sans-serif', 'system-ui'],
+          },
+          colors: {
+            crema: '#F5EFE8',
+            arena: '#D9CBB8',
+            cacao: '#7B6A57',
+            hueso: '#FBF7F2',
+          }
+        },
+      },
+    }
+  </script>
+</head>
+
+<body class="min-h-screen bg-crema text-cacao font-sans">
+  <main class="max-w-5xl mx-auto px-6 py-12">
+
+    <!-- Título principal -->
+    <header class="text-center">
+      <h1 class="font-display text-6xl sm:text-7xl tracking-[0.18em] uppercase text-cacao/85">
+        TOPICS
+      </h1>
+    </header>
+
+    <!-- Formulario -->
+    <section class="mt-10">
+      <form method="POST" action="/topics"
+        class="flex flex-col sm:flex-row items-center justify-center gap-6">
+
+        <input
+          type="text"
+          name="title"
+          placeholder="NUEVO TOPIC..."
+          required
+          class="w-full sm:w-[520px] rounded-xl bg-arena/50 px-6 py-3
+                 text-cacao placeholder:text-cacao/80
+                 focus:outline-none focus:ring-2 focus:ring-arena/70
+                 shadow-sm"
+        />
+
+        <button
+          type="submit"
+          class="w-full sm:w-auto rounded-xl bg-arena/50 px-8 py-3
+                 font-semibold tracking-wide text-cacao
+                 hover:bg-arena/95 transition shadow-sm"
+        >
+          AGREGAR
+        </button>
+      </form>
+    </section>
+
+    <!-- Subtítulo -->
+    <h2 class="mt-14 text-center font-display text-2xl tracking-[0.12em] uppercase text-cacao/80">
+      LISTA DE TOPICS
+    </h2>
+
+    <!-- Lista -->
+    <section class="mt-10">
+      <ul class="space-y-8">
+        <% topics.forEach(topic => { %>
+
+          <li data-id="<%= topic.id %>"
+              class="flex flex-col sm:flex-row items-center justify-center gap-6">
+
+            <!-- Tarjeta del topic -->
+            <div class="w-full sm:w-[420px] rounded-3xl bg-arena/50 px-8 py-6 shadow-sm">
+              <p class="topic-title font-display text-2xl tracking-[0.08em] uppercase text-cacao/100">
+                <%= topic.title %>
+              </p>
+
+              <p class="mt-2 text-sm text-cacao/100">
+                Votos =
+                <span class="votes font-semibold text-cacao/100">
+                  <%= topic.votes %>
+                </span>
+              </p>
+            </div>
+
+            <!-- Botones (ICONOS) -->
+            <div class="flex items-center gap-5">
+
+              <!-- DAR LIKE -->
+              <button
+                type="button"
+                class="vote-btn h-16 w-16 rounded-2xl bg-arena/50 shadow-sm
+                       hover:shadow-md active:scale-[0.98] transition
+                       flex items-center justify-center leading-none"
+                data-id="<%= topic.id %>"
+                title="Dar like"
+              >
+                <span class="text-3xl leading-none block">💗</span>
+              </button>
+
+              <!-- QUITAR LIKE -->
+              <button
+                type="button"
+                class="unvote-btn h-16 w-16 rounded-2xl bg-arena/50 shadow-sm
+                       hover:shadow-md active:scale-[0.98] transition
+                       flex items-center justify-center leading-none"
+                data-id="<%= topic.id %>"
+                title="Quitar like"
+              >
+                <span class="text-3xl leading-none block">💔</span>
+              </button>
+
+              <!-- EDITAR -->
+              <button
+                type="button"
+                class="edit-btn h-16 w-16 rounded-2xl bg-arena/50 shadow-sm
+                       hover:shadow-md active:scale-[0.98] transition
+                       flex items-center justify-center leading-none"
+                data-id="<%= topic.id %>"
+                title="Editar"
+              >
+                <span class="text-3xl leading-none block">✏️</span>
+              </button>
+
+              <!-- 🗑 BORRAR -->
+              <button
+                type="button"
+                class="delete-btn h-16 w-16 rounded-2xl bg-arena/50 shadow-sm
+                       hover:shadow-md active:scale-[0.98] transition
+                       flex items-center justify-center leading-none"
+                data-id="<%= topic.id %>"
+                title="Borrar"
+              >
+                <span class="text-3xl leading-none block">🗑️</span>
+              </button>
+
+            </div>
+          </li>
+
+        <% }) %>
+      </ul>
+    </section>
+  </main>
+
+  <!-- JS del frontend -->
+  <script src="/main.js"></script>
+</body>
+</html>
