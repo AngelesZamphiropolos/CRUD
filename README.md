@@ -53,10 +53,3 @@ Este proyecto no solo implementa un CRUD básico, sino que también incorpora un
 - votos y eliminación desde botones dinámicos
 - orden automático de topics según popularidad
 
-## 📌 Nota
-
-`node_modules` no debe subirse a GitHub. Lo ideal es incluir un archivo `.gitignore` para ignorarlo junto con otros archivos generados.
-
----
-
-Hecho para practicar fundamentos de **backend, bases de datos, rutas, vistas y manipulación del DOM** en una aplicación completa pero clara.
